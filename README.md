@@ -2,7 +2,7 @@
 
 **An AI crew that runs your work from folder to finish. You direct, it does the rest of the asking.**
 
-[Bahasa Indonesia](README.id.md)
+[Documentation](https://rampung.hafidzrdwn.dev/?lang=en) | [Bahasa Indonesia](README.id.md)
 
 *Rampung* is Indonesian for finished, all wrapped up. Install this skill, open a folder, and type one sentence:
 
@@ -27,12 +27,24 @@ It works on an empty folder, a half-done project, inherited work, or something f
 
 ## Install
 
+With Node.js 22.20 or newer and Git installed, run:
+
+```
+npx skills add Hafidzrdwn/rampung-skill -g
+```
+
+Leave out `-g` to install it in the current project only. Update later with `npx skills update rampung`.
+
+To pick the tool yourself, add `-a` with its name: `claude-code`, `antigravity-cli` (Antigravity app and CLI), `antigravity` (Antigravity IDE), or `codex`.
+
+### By hand
+
 The skill is the folder `skills/rampung`. Copy that whole folder to the place your tool looks in.
 
 | Tool | All your projects | One project |
 |---|---|---|
 | Claude Code | `~/.claude/skills/rampung` | `.claude/skills/rampung` |
-| Claude app | Upload the `.skill` file where you manage skills | |
+| Claude app | Compress `skills/rampung` into a ZIP and upload it where you manage skills | |
 | Antigravity app and CLI | `~/.agents/skills/rampung` | `.agents/skills/rampung` |
 | Antigravity IDE | `~/.gemini/config/skills/rampung` | `.agents/skills/rampung` |
 | Codex | `~/.agents/skills/rampung` | `.agents/skills/rampung` |
@@ -67,7 +79,7 @@ Only what you approve. For work that spans several sessions, usually `AGENTS.md`
 
 ## How proven is it?
 
-Version 0.1.0 is an early release. Web, data, data warehouse, audit, and academic report workflows are distilled from finished projects. Other fields, marked *Docs* in [fields.md](skills/rampung/references/fields.md), rest on common practice and official documentation. Reports from real use are the most helpful contribution.
+Version 0.2.0 is an early release. Web, data, data warehouse, audit, and academic report workflows are distilled from finished projects. Other fields, marked *Docs* in [fields.md](skills/rampung/references/fields.md), rest on common practice and official documentation. Reports from real use are the most helpful contribution.
 
 Rampung follows the rules of your school, employer, or competition about AI. It helps you disclose when that is required, and it will not answer a timed exam for you.
 

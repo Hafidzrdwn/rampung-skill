@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<!--
+  One file, no build step. Each text exists twice, side by side: lang="id" and lang="en".
+  CSS hides the one that does not match <html lang>. Edit both when you change a text.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rampung: documentation</title>
+<meta name="description" content="Rampung is a skill that turns an AI agent into a crew that runs your project from folder to finish. Tim AI yang mengerjakan proyekmu sampai selesai.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 7a3 3 0 0 1 3-3h7l4 5h11a3 3 0 0 1 3 3v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z' fill='%235fb37a'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var picked = new URLSearchParams(location.search).get('lang') || saved || navigator.language || 'en';
+    document.documentElement.lang = /^(id|in|ms)\b/i.test(picked) ? 'id' : 'en';
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #ffffff;
+    --ink: #14261e;
+    --muted: #4c6056;
+    --line: #d8e3dc;
+    --fill: #f0f6f2;
+    --link: #0a6440;
+    --folder: #a8ddb5;
+    --folder-ink: #14261e;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #14241c;
+      --ink: #e6f0ea;
+      --muted: #a5b9ae;
+      --line: #2e4539;
+      --fill: #1d3228;
+      --link: #93d9ab;
+      --folder: #8cc79d;
+    }
+  }
+
+  html[lang="id"] body [lang="en"],
+  html[lang="en"] body [lang="id"] { display: none; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--page);
+    color: var(--ink);
+    font: 400 1rem/1.65 "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+  .wrap { max-width: 62rem; margin: 0 auto; padding: 1.25rem 1.25rem 5rem; }
+
+  a { color: var(--link); text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+  p, ul, ol { margin: 0 0 1rem; }
+  code, pre { font-family: var(--mono); font-size: .875em; }
+  code { overflow-wrap: anywhere; }
+
+  /* Top bar */
+  .top { display: flex; justify-content: flex-end; align-items: center; gap: 1.25rem; margin-bottom: 1.25rem; font-size: .9375rem; }
+  .langs { display: flex; gap: .25rem; }
+  .langs button {
+    font: inherit; color: var(--muted); background: none; border: 0; cursor: pointer;
+    padding: .375rem .625rem; border-radius: 6px;
+  }
+  .langs button:hover { color: var(--ink); }
+  .langs button[aria-pressed="true"] { color: var(--ink); background: var(--fill); font-weight: 600; }
+
+  /* The folder */
+  .folder { color: var(--folder-ink); margin-bottom: 3.5rem; }
+  .tab {
+    display: inline-block; margin: 0; padding: .625rem 3rem .375rem 1.75rem;
+    background: var(--folder);
+    border-radius: 12px 0 0 0;
+    clip-path: polygon(0 0, calc(100% - 1.75rem) 0, 100% 100%, 0 100%);
+    font-size: 1.5rem; font-weight: 700; line-height: 1.3; letter-spacing: -.02em;
+    vertical-align: bottom;
+  }
+  .body { background: var(--folder); border-radius: 0 12px 12px 12px; padding: 2rem 1.75rem 1.75rem; }
+  .lead {
+    max-width: 24ch; margin: 0 0 2rem;
+    font-size: clamp(1.75rem, 1.2rem + 2.6vw, 2.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -.03em;
+    text-wrap: balance;
+  }
+  .folder .cmd { background: #fff; margin: 0 0 .75rem; }
+  .folder .cmd pre { font-size: 1rem; }
+  .folder .cmd button { color: #0a6440; }
+  .folder .cmd button:hover { background: #e4f3e8; }
+  .folder .note { margin: 0; }
+  .folder :focus-visible { outline-color: var(--folder-ink); }
+
+  /* Contents and sections */
+  .cols { display: grid; grid-template-columns: 11rem minmax(0, 42rem); gap: 4rem; }
+  nav ul { list-style: none; margin: 0; padding: 0; position: sticky; top: 1.5rem; font-size: .9375rem; }
+  nav a { display: block; padding: .3rem 0; color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--ink); text-decoration: underline; }
+  section { margin-bottom: 3.5rem; scroll-margin-top: 1.5rem; }
+  h2 { margin: 0 0 1rem; font-size: 1.5rem; line-height: 1.25; letter-spacing: -.02em; }
+  h3 { margin: 1.75rem 0 .5rem; font-size: 1rem; }
+  li { margin-bottom: .5rem; padding-left: .25rem; }
+  ol, section ul { padding-left: 1.25rem; }
+
+  /* Command with a copy button */
+  .cmd { display: flex; align-items: flex-start; background: var(--fill); border-radius: 8px; margin: 0 0 1rem; }
+  .cmd pre { flex: 1; min-width: 0; margin: 0; padding: .875rem 1rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #install-cmd { white-space: pre; overflow-x: auto; overflow-wrap: normal; }
+  .cmd button {
+    flex: none; margin: .5rem; padding: .375rem .75rem; min-width: 5.25rem;
+    font: 600 .875rem/1.4 "Plus Jakarta Sans", system-ui, sans-serif;
+    color: var(--link); background: none; border: 0; border-radius: 6px; cursor: pointer;
+  }
+  .cmd button:hover { background: var(--line); }
+
+  /* Install choices */
+  fieldset { border: 0; margin: 0 0 1rem; padding: 0; }
+  legend { padding: 0; margin-bottom: .375rem; font-weight: 600; font-size: .9375rem; }
+  .opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .opts label { position: relative; cursor: pointer; }
+  .opts input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .opts label > span {
+    display: block; padding: .375rem .875rem; font-size: .9375rem;
+    border: 1px solid var(--line); border-radius: 6px;
+  }
+  .opts label:hover > span { border-color: var(--muted); }
+  .opts input:checked + span { background: var(--folder); border-color: var(--folder); color: var(--folder-ink); font-weight: 600; }
+  .opts input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; font-size: .9375rem; line-height: 1.55; }
+  th, td { text-align: left; vertical-align: top; padding: .625rem 0; border-bottom: 1px solid var(--line); }
+  th { width: 34%; padding-right: 1.25rem; font-weight: 600; }
+
+  footer { color: var(--muted); font-size: .9375rem; }
+
+  @media (max-width: 48rem) {
+    .cols { display: block; }
+    nav { margin: -1.5rem 0 2.5rem; }
+    nav ul { position: static; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+    nav a { padding: .5rem 0; text-decoration: underline; }
+    nav li { margin: 0; padding: 0; }
+    .body { padding: 1.5rem 1.25rem 1.25rem; }
+    .tab { padding-left: 1.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="top">
+  <a href="https://github.com/Hafidzrdwn/rampung-skill">GitHub</a>
+  <div class="langs" role="group" aria-label="Bahasa / Language">
+    <button type="button" data-lang="id" aria-pressed="false">Indonesia</button>
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+  </div>
+</div>
+
+<header class="folder">
+  <h1 class="tab">rampung</h1>
+  <div class="body">
+    <p class="lead" lang="id">Tim AI yang mengerjakan proyekmu sampai selesai.</p>
+    <p class="lead" lang="en">An AI crew that works on your project until it is finished.</p>
+    <div class="cmd" lang="id"><pre>/rampung baca direktori ini dan mulai</pre><button type="button">Salin</button></div>
+    <div class="cmd" lang="en"><pre>/rampung read this folder and start</pre><button type="button">Copy</button></div>
+    <p class="note" lang="id">Pasang skill-nya, buka folder proyek, ketik kalimat ini. Kamu yang mengarahkan.</p>
+    <p class="note" lang="en">Install the skill, open a project folder, type this sentence. You direct.</p>
+  </div>
+</header>
+
+<div class="cols">
+
+<nav>
+  <ul>
+    <li><a href="#install"><span lang="id">Pasang</span><span lang="en">Install</span></a></li>
+    <li><a href="#session"><span lang="id">Sesi pertama</span><span lang="en">First session</span></a></li>
+    <li><a href="#continue"><span lang="id">Melanjutkan</span><span lang="en">Continuing</span></a></li>
+    <li><a href="#uses"><span lang="id">Bisa untuk apa</span><span lang="en">What it covers</span></a></li>
+    <li><a href="#rules"><span lang="id">Aturan kerja</span><span lang="en">House rules</span></a></li>
+    <li><a href="#files"><span lang="id">File yang dibuat</span><span lang="en">Files it creates</span></a></li>
+    <li><a href="#limits"><span lang="id">Kebutuhan dan batasan</span><span lang="en">Needs and limits</span></a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="install">
+  <h2><span lang="id">Pasang</span><span lang="en">Install</span></h2>
+
+  <form id="picker">
+    <fieldset>
+      <legend><span lang="id">Alat</span><span lang="en">Tool</span></legend>
+      <div class="opts">
+        <label><input type="radio" name="tool" value="claude" checked><span>Claude Code</span></label>
+        <label><input type="radio" name="tool" value="antigravity"><span>Antigravity</span></label>
+        <label><input type="radio" name="tool" value="ide"><span>Antigravity IDE</span></label>
+        <label><input type="radio" name="tool" value="codex"><span>Codex</span></label>
+        <label><input type="radio" name="tool" value="app"><span><span lang="id">Aplikasi Claude</span><span lang="en">Claude app</span></span></label>
+      </div>
+    </fieldset>
+    <fieldset data-cli>
+      <legend><span lang="id">Berlaku untuk</span><span lang="en">Use it in</span></legend>
+      <div class="opts">
+        <label><input type="radio" name="scope" value="all" checked><span><span lang="id">Semua proyek</span><span lang="en">All projects</span></span></label>
+        <label><input type="radio" name="scope" value="one"><span><span lang="id">Satu proyek</span><span lang="en">One project</span></span></label>
+      </div>
+    </fieldset>
+  </form>
+
+  <div data-cli>
+    <p id="all-note"><span lang="id">Jalankan di terminal. Perlu Node.js 22.20 ke atas dan Git.</span><span lang="en">Run this in a terminal. Node.js 22.20 or newer and Git are required.</span></p>
+    <p id="one-note" hidden><span lang="id">Jalankan dari dalam folder proyekmu. Perlu Node.js 22.20 ke atas dan Git.</span><span lang="en">Run this from inside your project folder. Node.js 22.20 or newer and Git are required.</span></p>
+    <div class="cmd"><pre id="install-cmd" tabindex="0">npx skills add Hafidzrdwn/rampung-skill -a claude-code -g -y</pre><button type="button"><span lang="id">Salin</span><span lang="en">Copy</span></button></div>
+    <p lang="id">Tanpa Node.js, salin foldernya sendiri. Lokasinya ada di <a href="https://github.com/Hafidzrdwn/rampung-skill/blob/main/README.id.md#pasang">README</a>.</p>
+    <p lang="en">Without Node.js, copy the folder yourself. The locations are in the <a href="https://github.com/Hafidzrdwn/rampung-skill#install">README</a>.</p>
+  </div>
+
+  <div id="app-steps" hidden>
+    <ol lang="id">
+      <li><a href="https://github.com/Hafidzrdwn/rampung-skill/archive/refs/heads/main.zip">Unduh repo ini</a>, lalu ekstrak.</li>
+      <li>Kompres folder <code>skills/rampung</code> menjadi ZIP.</li>
+      <li>Unggah ZIP itu di bagian pengelolaan skill pada aplikasi Claude.</li>
+    </ol>
+    <ol lang="en">
+      <li><a href="https://github.com/Hafidzrdwn/rampung-skill/archive/refs/heads/main.zip">Download this repo</a> and extract it.</li>
+      <li>Compress the <code>skills/rampung</code> folder into a ZIP.</li>
+      <li>Upload that ZIP where you manage skills in the Claude app.</li>
+    </ol>
+  </div>
+
+  <h3><span lang="id">Lalu mulai</span><span lang="en">Then start</span></h3>
+  <p lang="id">Buka chat baru di folder proyek, ketik:</p>
+  <p lang="en">Open a new chat in your project folder and type:</p>
+  <div class="cmd" lang="id"><pre><span class="call">/rampung</span> baca direktori ini dan mulai</pre><button type="button">Salin</button></div>
+  <div class="cmd" lang="en"><pre><span class="call">/rampung</span> read this folder and start</pre><button type="button">Copy</button></div>
+
+  <div data-cli>
+    <h3><span lang="id">Memperbarui</span><span lang="en">Updating</span></h3>
+    <div class="cmd"><pre id="update-cmd">npx skills update rampung -g</pre><button type="button"><span lang="id">Salin</span><span lang="en">Copy</span></button></div>
+  </div>
+</section>
+
+<section id="session">
+  <h2><span lang="id">Sesi pertama</span><span lang="en">First session</span></h2>
+  <ol lang="id">
+    <li><strong>Membaca folder.</strong> Isi, brief, dan kondisi pekerjaan terakhir.</li>
+    <li><strong>Bertanya seperlunya.</strong> Maksimal empat pertanyaan per putaran, hanya yang belum terjawab di folder.</li>
+    <li><strong>Mengusulkan rencana.</strong> Daftar file, urutan kerja, dan titik persetujuan. Menunggu jawaban ya darimu.</li>
+    <li><strong>Mengerjakan.</strong> Satu perubahan dalam satu waktu, dengan peran yang sesuai: analis, engineer, desainer, penulis, dan lainnya.</li>
+    <li><strong>Memeriksa.</strong> Hasil dicocokkan dengan kriteria. Yang belum diuji disebutkan.</li>
+    <li><strong>Mencatat dan melapor.</strong> Apa yang selesai, file yang berubah, dan apa yang perlu kamu putuskan.</li>
+  </ol>
+  <ol lang="en">
+    <li><strong>Reads the folder.</strong> Its contents, the brief, and where the work stands.</li>
+    <li><strong>Asks what is missing.</strong> At most four questions a round, only what the folder did not answer.</li>
+    <li><strong>Suggests a plan.</strong> Files, order of work, and approval points. It waits for your yes.</li>
+    <li><strong>Does the work.</strong> One change at a time, in the fitting role: analyst, engineer, designer, writer, and others.</li>
+    <li><strong>Checks it.</strong> The result is compared with the criteria. Anything untested is named.</li>
+    <li><strong>Records and reports.</strong> What is done, which files changed, and what needs your decision.</li>
+  </ol>
+  <p lang="id">Permintaan kecil, seperti satu caption atau satu email, langsung dikerjakan tanpa file tambahan.</p>
+  <p lang="en">Small requests, like one caption or one email, are done right away with no extra files.</p>
+</section>
+
+<section id="continue">
+  <h2><span lang="id">Melanjutkan</span><span lang="en">Continuing</span></h2>
+  <p lang="id">Buka chat baru di folder yang sama, ketik:</p>
+  <p lang="en">Open a new chat in the same folder and type:</p>
+  <div class="cmd" lang="id"><pre>lanjut</pre><button type="button">Salin</button></div>
+  <div class="cmd" lang="en"><pre>continue</pre><button type="button">Copy</button></div>
+  <p lang="id">Status proyek tersimpan di folder <code>contexts/</code>, jadi kamu bisa pindah dari Claude ke Gemini atau GPT dan meneruskan dari titik terakhir. Di Codex, ketik <code>$rampung lanjut</code>.</p>
+  <p lang="en">Project status is kept in the <code>contexts/</code> folder, so you can move from Claude to Gemini or GPT and pick up where you stopped. In Codex, type <code>$rampung continue</code>.</p>
+</section>
+
+<section id="uses">
+  <h2><span lang="id">Bisa untuk apa</span><span lang="en">What it covers</span></h2>
+  <table lang="id">
+    <tr><th scope="row">Software dan data</th><td>Web, mobile, API, analisis data, machine learning, data warehouse, game, ERP, UI/UX</td></tr>
+    <tr><th scope="row">Akademik</th><td>Skripsi, makalah, laporan proyek, pencarian rujukan, slide sidang</td></tr>
+    <tr><th scope="row">Belajar dan mengajar</th><td>Rencana belajar, kuis, bank soal, modul, buku</td></tr>
+    <tr><th scope="row">Konten</th><td>Caption, copywriting, blog, cerita, naskah, brief video</td></tr>
+    <tr><th scope="row">Diagram</th><td>Flowchart, BPMN, use case, sequence, ERD, DFD, arsitektur, Gantt</td></tr>
+    <tr><th scope="row">Presentasi</th><td>Pitching, seminar, demo, laporan bisnis</td></tr>
+    <tr><th scope="row">Kompetisi</th><td>Business case, business plan, web, UI/UX, data</td></tr>
+    <tr><th scope="row">Kantor dan acara</th><td>Surat, SOP, notulen, proposal, LPJ, CV</td></tr>
+  </table>
+  <table lang="en">
+    <tr><th scope="row">Software and data</th><td>Web, mobile, API, data analysis, machine learning, data warehouse, game, ERP, UI/UX</td></tr>
+    <tr><th scope="row">Academic</th><td>Thesis, papers, project reports, finding sources, defense slides</td></tr>
+    <tr><th scope="row">Learning and teaching</th><td>Study plans, quizzes, question sets, modules, books</td></tr>
+    <tr><th scope="row">Content</th><td>Captions, copy, blogs, stories, scripts, video briefs</td></tr>
+    <tr><th scope="row">Diagrams</th><td>Flowchart, BPMN, use case, sequence, ERD, DFD, architecture, Gantt</td></tr>
+    <tr><th scope="row">Presentations</th><td>Pitches, seminars, demos, business reviews</td></tr>
+    <tr><th scope="row">Competitions</th><td>Business case, business plan, web, UI/UX, data</td></tr>
+    <tr><th scope="row">Office and events</th><td>Letters, SOPs, minutes, proposals, event reports, CVs</td></tr>
+  </table>
+  <p lang="id">Foldernya boleh kosong, setengah jadi, warisan orang lain, atau sudah selesai tapi mau ditingkatkan.</p>
+  <p lang="en">The folder can be empty, half done, inherited, or finished and in need of improvement.</p>
+</section>
+
+<section id="rules">
+  <h2><span lang="id">Aturan kerja</span><span lang="en">House rules</span></h2>
+  <ul lang="id">
+    <li><strong>Kamu yang memutuskan.</strong> Pilihan datang dengan rekomendasi dan alasannya.</li>
+    <li><strong>Klaim harus terbukti.</strong> "Berhasil" berarti sudah dijalankan. Angka dan sumber diambil dari file atau halaman yang dibuka.</li>
+    <li><strong>Izin dulu</strong> sebelum menghapus, memasang, mengeluarkan biaya, atau menerbitkan.</li>
+    <li><strong>File asli dijaga.</strong> Data mentah dan dokumen resmi tidak diubah tanpa persetujuan.</li>
+    <li><strong>Rahasia tetap rahasia.</strong> Isi <code>.env</code>, kunci, dan token tidak ditampilkan atau dicatat.</li>
+    <li><strong>Mengikuti bahasamu,</strong> termasuk hasil kerjanya.</li>
+    <li><strong>Gagal tiga kali, berhenti.</strong> Ia menunjukkan bukti, penyebab, dan pilihan jalan keluar.</li>
+  </ul>
+  <ul lang="en">
+    <li><strong>You decide.</strong> Choices come with a recommendation and its reason.</li>
+    <li><strong>Claims need proof.</strong> "Works" means it was run. Numbers and sources come from files or pages it opened.</li>
+    <li><strong>It asks before</strong> deleting, installing, spending, or publishing.</li>
+    <li><strong>Originals stay intact.</strong> Raw data and official documents are not edited without approval.</li>
+    <li><strong>Secrets stay secret.</strong> Contents of <code>.env</code>, keys, and tokens are never shown or logged.</li>
+    <li><strong>It uses your language,</strong> in the work as well.</li>
+    <li><strong>Three failures, then it stops.</strong> It shows the evidence, the cause, and your options.</li>
+  </ul>
+</section>
+
+<section id="files">
+  <h2><span lang="id">File yang dibuat</span><span lang="en">Files it creates</span></h2>
+  <p lang="id">Hanya yang kamu setujui. Untuk pekerjaan beberapa sesi, biasanya:</p>
+  <p lang="en">Only what you approve. For work that takes several sessions, usually:</p>
+  <table lang="id">
+    <tr><th scope="row"><code>AGENTS.md</code></th><td>Aturan proyek</td></tr>
+    <tr><th scope="row"><code>CLAUDE.md</code>, <code>GEMINI.md</code></th><td>Penunjuk singkat ke <code>AGENTS.md</code></td></tr>
+    <tr><th scope="row"><code>contexts/00_index.md</code></th><td>Status, daftar tugas, pertanyaan terbuka</td></tr>
+    <tr><th scope="row"><code>contexts/01_people.md</code></th><td>Kamu, tim, dan preferensi</td></tr>
+    <tr><th scope="row"><code>contexts/02_project.md</code></th><td>Tujuan, cakupan, tenggat</td></tr>
+    <tr><th scope="row"><code>contexts/03_map.md</code></th><td>Letak file dan informasi penting</td></tr>
+    <tr><th scope="row"><code>contexts/04_decisions.md</code></th><td>Keputusan dan alasannya</td></tr>
+    <tr><th scope="row"><code>contexts/05_log.md</code></th><td>Catatan tiap sesi</td></tr>
+  </table>
+  <table lang="en">
+    <tr><th scope="row"><code>AGENTS.md</code></th><td>Project rules</td></tr>
+    <tr><th scope="row"><code>CLAUDE.md</code>, <code>GEMINI.md</code></th><td>Short pointers to <code>AGENTS.md</code></td></tr>
+    <tr><th scope="row"><code>contexts/00_index.md</code></th><td>Status, task board, open questions</td></tr>
+    <tr><th scope="row"><code>contexts/01_people.md</code></th><td>You, the team, and preferences</td></tr>
+    <tr><th scope="row"><code>contexts/02_project.md</code></th><td>Goal, scope, deadline</td></tr>
+    <tr><th scope="row"><code>contexts/03_map.md</code></th><td>Where files and key information are</td></tr>
+    <tr><th scope="row"><code>contexts/04_decisions.md</code></th><td>Decisions and their reasons</td></tr>
+    <tr><th scope="row"><code>contexts/05_log.md</code></th><td>Notes from each session</td></tr>
+  </table>
+  <p lang="id">Pekerjaan besar bisa ditambah dokumen kebutuhan, spesifikasi, desain, atau rencana uji di <code>docs/</code>.</p>
+  <p lang="en">Larger work can add requirements, specs, design, or a test plan in <code>docs/</code>.</p>
+  <p lang="id"><strong>Repo publik?</strong> Jangan unggah <code>contexts/01_people.md</code>, karena bisa memuat nama orang.</p>
+  <p lang="en"><strong>Public repo?</strong> Keep <code>contexts/01_people.md</code> out of it, because it can hold people's names.</p>
+</section>
+
+<section id="limits">
+  <h2><span lang="id">Kebutuhan dan batasan</span><span lang="en">Needs and limits</span></h2>
+  <ul lang="id">
+    <li>Wajib: agent yang bisa membuka folder.</li>
+    <li>Opsional: Python 3.9 ke atas untuk skrip bantu. Membaca PDF, Word, dan PowerPoint per bagian butuh pustaka tambahan, dipasang dengan izinmu.</li>
+    <li>Diagram dibuat sebagai teks Mermaid. Mengubahnya jadi gambar butuh perender.</li>
+    <li>Versi 0.2.0 masih rilis awal. Di Antigravity dan Codex belum diuji dari awal sampai akhir.</li>
+    <li>Sebagian bidang belum teruji di proyek nyata. Yang bertanda <em>Docs</em> di <a href="https://github.com/Hafidzrdwn/rampung-skill/blob/main/skills/rampung/references/fields.md">fields.md</a> bersandar pada praktik umum.</li>
+    <li>Tidak menjawabkan ujian yang sedang berlangsung.</li>
+  </ul>
+  <ul lang="en">
+    <li>Required: an agent that can open a folder.</li>
+    <li>Optional: Python 3.9 or newer for the helper scripts. Reading PDF, Word, and PowerPoint in parts needs extra libraries, installed with your permission.</li>
+    <li>Diagrams are written as Mermaid text. Turning them into images needs a renderer.</li>
+    <li>Version 0.2.0 is an early release. It has not been tried end to end on Antigravity and Codex.</li>
+    <li>Some fields are not proven on real projects yet. Those marked <em>Docs</em> in <a href="https://github.com/Hafidzrdwn/rampung-skill/blob/main/skills/rampung/references/fields.md">fields.md</a> rest on common practice.</li>
+    <li>It will not answer an exam in progress for you.</li>
+  </ul>
+</section>
+
+<footer>
+  <p lang="id">Sudah mencoba? <a href="https://github.com/Hafidzrdwn/rampung-skill/issues">Ceritakan hasilnya</a>. Mau mengubah skill-nya? Baca <a href="https://github.com/Hafidzrdwn/rampung-skill/blob/main/CONTRIBUTING.md">panduan kontribusi</a> dan <a href="https://github.com/Hafidzrdwn/rampung-skill/blob/main/docs/testing.md">cara menguji</a>. Lisensi <a href="https://github.com/Hafidzrdwn/rampung-skill/blob/main/LICENSE">MIT</a>.</p>
+  <p lang="en">Tried it? <a href="https://github.com/Hafidzrdwn/rampung-skill/issues">Tell us how it went</a>. Changing the skill? Read <a href="https://github.com/Hafidzrdwn/rampung-skill/blob/main/CONTRIBUTING.md">how to contribute</a> and <a href="https://github.com/Hafidzrdwn/rampung-skill/blob/main/docs/testing.md">how to test</a>. <a href="https://github.com/Hafidzrdwn/rampung-skill/blob/main/LICENSE">MIT</a> license.</p>
+</footer>
+
+</main>
+</div>
+</div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var all = function (selector) { return Array.from(document.querySelectorAll(selector)); };
+
+  function setLang(lang) {
+    root.lang = lang;
+    document.title = lang === 'id' ? 'rampung: dokumentasi' : 'rampung: documentation';
+    all('[data-lang]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === lang); });
+  }
+  setLang(root.lang);
+  all('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setLang(b.dataset.lang);
+      try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
+      var url = new URL(location.href);
+      url.searchParams.set('lang', b.dataset.lang);
+      try { history.replaceState(null, '', url); } catch (e) {}
+    });
+  });
+
+  // Install command, built from the two choices
+  var picker = document.getElementById('picker');
+  // Names the skills CLI uses. "antigravity-cli" installs where the Antigravity app and CLI look.
+  var AGENTS = { claude: 'claude-code', antigravity: 'antigravity-cli', ide: 'antigravity', codex: 'codex' };
+
+  function update() {
+    var tool = picker.elements.tool.value;
+    var scope = picker.elements.scope.value;
+    var isApp = tool === 'app';
+
+    all('[data-cli]').forEach(function (el) { el.hidden = isApp; });
+    document.getElementById('app-steps').hidden = !isApp;
+    document.getElementById('one-note').hidden = scope !== 'one';
+    document.getElementById('all-note').hidden = scope === 'one';
+    all('.call').forEach(function (el) { el.textContent = tool === 'codex' ? '$rampung' : '/rampung'; });
+    if (isApp) return;
+
+    var flag = scope === 'all' ? ' -g' : '';
+    document.getElementById('install-cmd').textContent =
+      'npx skills add Hafidzrdwn/rampung-skill -a ' + AGENTS[tool] + flag + ' -y';
+    document.getElementById('update-cmd').textContent = 'npx skills update rampung ' + (flag ? '-g' : '-p');
+  }
+  picker.addEventListener('change', update);
+  update();
+
+  // Copy buttons
+  all('.cmd button').forEach(function (button) {
+    var label = button.innerHTML;
+    var timer;
+    button.setAttribute('aria-live', 'polite');
+    button.addEventListener('click', function () {
+      var pre = button.parentElement.querySelector('pre');
+      var id = root.lang === 'id';
+      function show(text) {
+        button.textContent = text;
+        clearTimeout(timer);
+        timer = setTimeout(function () { button.innerHTML = label; }, 1800);
+      }
+      function select() {
+        getSelection().selectAllChildren(pre);
+        show('Ctrl+C');
+      }
+      if (!navigator.clipboard) return select();
+      navigator.clipboard.writeText(pre.textContent).then(function () { show(id ? 'Tersalin' : 'Copied'); }, select);
+    });
+  });
+})();
+</script>
+</body>
+</html>

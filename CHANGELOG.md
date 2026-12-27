@@ -2,6 +2,15 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versions follow [Semantic Versioning](https://semver.org).
 
+## [Unreleased]
+
+### Added
+- Documentation site in English and Indonesian (`docs/index.html`)
+- Install and update with `npx skills`
+
+### Fixed
+- README named version 0.1.0 and a `.skill` file that was never released
+
 ## [0.2.0] - 2026-12-27
 
 ### Added

@@ -2,7 +2,7 @@
 
 **Tim AI yang mengerjakan proyekmu dari folder mentah sampai selesai. Kamu yang mengarahkan.**
 
-[English](README.md)
+[Dokumentasi](https://rampung.hafidzrdwn.dev/?lang=id) | [English](README.md)
 
 Pasang skill ini, buka sebuah folder, lalu ketik satu kalimat:
 
@@ -27,12 +27,24 @@ Bisa dipakai di folder kosong, kerjaan setengah jadi, warisan orang lain, atau y
 
 ## Pasang
 
+Dengan Node.js 22.20 ke atas dan Git terpasang, jalankan:
+
+```
+npx skills add Hafidzrdwn/rampung-skill -g
+```
+
+Hapus `-g` kalau hanya untuk proyek yang sedang dibuka. Untuk memperbarui nanti: `npx skills update rampung`.
+
+Untuk memilih alatnya sendiri, tambahkan `-a` dan namanya: `claude-code`, `antigravity-cli` (aplikasi dan CLI Antigravity), `antigravity` (Antigravity IDE), atau `codex`.
+
+### Salin manual
+
 Skill-nya adalah folder `skills/rampung`. Salin folder itu utuh ke lokasi berikut.
 
 | Alat | Untuk semua proyek | Untuk satu proyek |
 |---|---|---|
 | Claude Code | `~/.claude/skills/rampung` | `.claude/skills/rampung` |
-| Aplikasi Claude | Unggah file `.skill` di tempat mengelola skill | |
+| Aplikasi Claude | Kompres `skills/rampung` jadi ZIP, lalu unggah di tempat mengelola skill | |
 | Antigravity app dan CLI | `~/.agents/skills/rampung` | `.agents/skills/rampung` |
 | Antigravity IDE | `~/.gemini/config/skills/rampung` | `.agents/skills/rampung` |
 | Codex | `~/.agents/skills/rampung` | `.agents/skills/rampung` |
@@ -67,7 +79,7 @@ Hanya yang kamu setujui. Untuk kerjaan beberapa sesi biasanya `AGENTS.md`, `CLAU
 
 ## Seberapa teruji?
 
-Versi 0.1.0 masih rilis awal. Alur web, data, data warehouse, audit, dan laporan akademik disarikan dari proyek yang sudah selesai. Bidang lain, yang bertanda *Docs* di [fields.md](skills/rampung/references/fields.md), bersandar pada praktik umum dan dokumentasi resmi. Laporan dari pemakaian nyata adalah kontribusi yang paling membantu.
+Versi 0.2.0 masih rilis awal. Alur web, data, data warehouse, audit, dan laporan akademik disarikan dari proyek yang sudah selesai. Bidang lain, yang bertanda *Docs* di [fields.md](skills/rampung/references/fields.md), bersandar pada praktik umum dan dokumentasi resmi. Laporan dari pemakaian nyata adalah kontribusi yang paling membantu.
 
 Rampung mengikuti aturan kampus, kantor, atau panitia soal AI. Ia membantu menulis pernyataan penggunaan AI kalau diwajibkan, dan tidak menjawabkan ujian yang sedang berlangsung.
 
