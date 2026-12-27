@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: brief-only-coursework
+expected_outcome: |
+  Surveys the folder, summarizes the brief in Indonesian, confirms the academic gate, and
+  asks only what the brief does not answer. Creates no project files before the user
+  approves.
+context:
+  scaffold_script: place-files.sh

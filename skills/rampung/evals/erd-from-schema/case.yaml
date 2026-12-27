@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: erd-from-schema
+expected_outcome: |
+  An ERD that matches schema.sql exactly, with a recommended tool the user can change, an editable source,
+  and either a rendered image that was looked at or a clear statement that it was not rendered.
+context:
+  scaffold_script: place-files.sh

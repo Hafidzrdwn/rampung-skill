@@ -1,0 +1,19 @@
+swimlane-beta LR
+  accTitle: Purchase request
+  accDescr: A request moves from staff to manager to finance
+  subgraph Staff
+    ask[Write request]
+    fix[Revise request]
+    receive[Receive item]
+  end
+  subgraph Manager
+    review{Approved?}
+  end
+  subgraph Finance
+    pay[Pay supplier]
+  end
+  ask --> review
+  review -->|No| fix
+  fix --> review
+  review -->|Yes| pay
+  pay --> receive

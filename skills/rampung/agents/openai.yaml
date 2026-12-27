@@ -1,0 +1,6 @@
+interface:
+  display_name: "Rampung"
+  short_description: "An AI crew that runs your project from folder to finish"
+  default_prompt: "Use $rampung to read this folder and start the project with me."
+policy:
+  allow_implicit_invocation: true

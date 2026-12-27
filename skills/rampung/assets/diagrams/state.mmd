@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> Requested
+  Requested --> Borrowed: pick up
+  Requested --> Cancelled: cancel
+  Borrowed --> Returned: return
+  Borrowed --> Overdue: due date passes
+  Overdue --> Returned: return and pay
+  Returned --> [*]
+  Cancelled --> [*]

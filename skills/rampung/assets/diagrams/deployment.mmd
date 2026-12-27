@@ -1,0 +1,16 @@
+flowchart LR
+  user([Browser]) -->|HTTPS| cdn
+  subgraph edge [Edge network]
+    cdn[Static site]
+  end
+  subgraph cloud [Cloud region]
+    app[App service]
+    job[Nightly job]
+    db[(Managed database)]
+    files[(File storage)]
+  end
+  cdn -->|HTTPS| app
+  app --> db
+  app --> files
+  job --> db
+  db -.->|daily backup| files

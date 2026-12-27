@@ -1,0 +1,12 @@
+flowchart LR
+  member["<b>Member</b><br/>[Person]<br/>Borrows books"]
+  subgraph system ["Library system"]
+    web["<b>Web app</b><br/>[Container: browser]<br/>Search and loans"]
+    api["<b>API</b><br/>[Container: server]<br/>Loan rules"]
+    db[("<b>Database</b><br/>[Container: SQL]<br/>Members, books, loans")]
+  end
+  mail["<b>Email service</b><br/>[External system]<br/>Sends reminders"]
+  member -->|"Uses, HTTPS"| web
+  web -->|"Calls, JSON over HTTPS"| api
+  api -->|"Reads and writes, SQL"| db
+  api -->|"Sends reminders, API"| mail

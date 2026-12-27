@@ -1,0 +1,15 @@
+flowchart LR
+  member[Member]
+  supplier[Supplier]
+  p1(("1<br/>Process loan"))
+  p2(("2<br/>Restock books"))
+  d1[("D1 Loans")]
+  d2[("D2 Books")]
+  member -->|loan request| p1
+  p1 -->|due date| member
+  p1 -->|loan record| d1
+  d2 -->|book status| p1
+  d1 -->|demand| p2
+  p2 -->|order| supplier
+  supplier -->|delivery note| p2
+  p2 -->|new stock| d2

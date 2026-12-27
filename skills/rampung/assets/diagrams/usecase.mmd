@@ -1,0 +1,16 @@
+usecase-beta
+  direction LR
+  actor Member
+  actor Librarian
+  actor Gateway("Payment service")
+  systemBoundary "Library system"
+    Borrow("Borrow a book")
+    Verify("Check membership")
+    Fine("Pay a fine")
+    Manage("Manage the catalog")
+  end
+  Member -- Borrow
+  Member -- Fine
+  Librarian -- Manage
+  Fine -- Gateway
+  Borrow ..> : include Verify

@@ -1,0 +1,31 @@
+erDiagram
+  DIM_DATE ||--o{ FACT_LOAN : "loan date"
+  DIM_MEMBER ||--o{ FACT_LOAN : borrows
+  DIM_BOOK ||--o{ FACT_LOAN : "is borrowed"
+  DIM_BRANCH ||--o{ FACT_LOAN : "takes place at"
+  FACT_LOAN {
+    int date_key FK
+    int member_key FK
+    int book_key FK
+    int branch_key FK
+    int loan_count "additive"
+    int days_late "additive"
+  }
+  DIM_DATE {
+    int date_key PK
+    date full_date
+    string month
+  }
+  DIM_MEMBER {
+    int member_key PK
+    string member_id "natural key"
+    date valid_from "history type 2"
+  }
+  DIM_BOOK {
+    int book_key PK
+    string category
+  }
+  DIM_BRANCH {
+    int branch_key PK
+    string city
+  }

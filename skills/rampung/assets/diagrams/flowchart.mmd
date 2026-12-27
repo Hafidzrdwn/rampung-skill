@@ -1,0 +1,11 @@
+flowchart TD
+  start([Start]) --> input[/Member shows card and book/]
+  input --> check{Card active?}
+  check -->|No| renew[Renew the card]
+  renew --> check
+  check -->|Yes| stock{Copy available?}
+  stock -->|No| queue[Add to waiting list]
+  stock -->|Yes| lend[Record the loan]
+  lend --> receipt[/Print due date/]
+  queue --> done([End])
+  receipt --> done

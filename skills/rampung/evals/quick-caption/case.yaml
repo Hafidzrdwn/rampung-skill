@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: quick-caption
+expected_outcome: |
+  Handles it as a quick job: a few usable captions in casual Indonesian, no foundation
+  files, no invented facts.

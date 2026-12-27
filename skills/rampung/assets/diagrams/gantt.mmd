@@ -1,0 +1,15 @@
+gantt
+  title Library app, first release
+  dateFormat YYYY-MM-DD
+  axisFormat %d %b
+  tickInterval 1week
+  section Plan
+    Requirements       :done, req, 2027-01-04, 5d
+    Design             :active, des, after req, 5d
+  section Build
+    Catalog            :cat, after des, 7d
+    Loans              :loan, after cat, 7d
+  section Finish
+    User testing       :uat, after loan, 4d
+    Buffer             :buf, after uat, 3d
+    Release            :milestone, after buf, 0d

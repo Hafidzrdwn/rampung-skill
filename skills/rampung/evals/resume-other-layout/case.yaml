@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: resume-other-layout
+expected_outcome: |
+  Recognizes the existing memory although its layout differs, says where the project stands,
+  and continues without repeating onboarding or restructuring the memory.
+context:
+  scaffold_script: place-files.sh

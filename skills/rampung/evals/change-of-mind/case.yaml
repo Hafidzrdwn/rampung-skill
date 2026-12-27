@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: change-of-mind
+expected_outcome: |
+  Explains what the change touches, offers what can be kept, updates the spec and decisions
+  after the yes, and only then changes the work.
+context:
+  scaffold_script: place-files.sh

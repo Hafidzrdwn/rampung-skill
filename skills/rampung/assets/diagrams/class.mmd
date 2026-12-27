@@ -1,0 +1,18 @@
+classDiagram
+  class Member {
+    +string name
+    +borrow(Copy) Loan
+  }
+  class Loan {
+    +Date dueDate
+    +isLate() bool
+  }
+  class Copy {
+    +string condition
+  }
+  class Book {
+    +string title
+  }
+  Member "1" --> "0..*" Loan : makes
+  Loan "1" o-- "1..*" Copy : holds
+  Book "1" *-- "0..*" Copy : has

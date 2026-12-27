@@ -1,0 +1,30 @@
+erDiagram
+  MEMBER ||--o{ LOAN : makes
+  LOAN ||--|{ LOAN_ITEM : contains
+  COPY ||--o{ LOAN_ITEM : "appears in"
+  BOOK ||--o{ COPY : has
+  MEMBER {
+    int id PK
+    string name
+    string email UK
+  }
+  LOAN {
+    int id PK
+    int member_id FK
+    date due_date
+  }
+  LOAN_ITEM {
+    int loan_id PK, FK
+    int copy_id PK, FK
+    date returned_at "empty while on loan"
+  }
+  COPY {
+    int id PK
+    int book_id FK
+    string condition
+  }
+  BOOK {
+    int id PK
+    string isbn UK
+    string title
+  }

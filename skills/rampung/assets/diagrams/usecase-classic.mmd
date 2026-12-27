@@ -1,0 +1,15 @@
+flowchart LR
+  member["Actor:<br/>Member"]
+  librarian["Actor:<br/>Librarian"]
+  gateway["Actor:<br/>Payment service"]
+  subgraph system [Library system]
+    borrow([Borrow a book])
+    verify([Check membership])
+    fine([Pay a fine])
+    manage([Manage the catalog])
+  end
+  member --- borrow
+  member --- fine
+  librarian --- manage
+  fine --- gateway
+  borrow -.->|"«include»"| verify
