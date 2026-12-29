@@ -17,7 +17,7 @@ Agent membaca isi folder, menanyakan hanya yang belum jelas, mengusulkan rencana
 | Software dan data | Web, mobile, PWA, API, analisis data, machine learning, data warehouse, game, ERP, UI/UX |
 | Akademik | Skripsi, makalah, paper, laporan proyek, pencarian rujukan, slide sidang |
 | Belajar dan mengajar | Rencana belajar, kuis, bank soal, modul, buku |
-| Konten | Caption, copywriting, blog, cerita, naskah, brief video |
+| Konten dan fiksi | Caption, copywriting, blog, cerpen, novel, naskah, brief video |
 | Diagram | Flowchart, swimlane, BPMN, use case, sequence, ERD, DFD, arsitektur, star schema, Gantt, fishbone |
 | Presentasi | Pitching, seminar, demo, pembicara, laporan bisnis |
 | Kompetisi | Business case, business plan, web, UI/UX, data |
@@ -79,7 +79,7 @@ Hanya yang kamu setujui. Untuk kerjaan beberapa sesi biasanya `AGENTS.md`, `CLAU
 
 ## Seberapa teruji?
 
-Versi 0.2.0 masih rilis awal. Alur web, data, data warehouse, audit, dan laporan akademik disarikan dari proyek yang sudah selesai. Bidang lain, yang bertanda *Docs* di [fields.md](skills/rampung/references/fields.md), bersandar pada praktik umum dan dokumentasi resmi. Laporan dari pemakaian nyata adalah kontribusi yang paling membantu.
+Versi 0.3.0 masih rilis awal. Alur web, data, data warehouse, audit, dan laporan akademik disarikan dari proyek yang sudah selesai. Bidang lain, yang bertanda *Docs* di [fields.md](skills/rampung/references/fields.md), bersandar pada praktik umum dan dokumentasi resmi. Laporan dari pemakaian nyata adalah kontribusi yang paling membantu.
 
 Rampung mengikuti aturan kampus, kantor, atau panitia soal AI. Ia membantu menulis pernyataan penggunaan AI kalau diwajibkan, dan tidak menjawabkan ujian yang sedang berlangsung.
 

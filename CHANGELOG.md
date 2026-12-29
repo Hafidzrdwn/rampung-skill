@@ -2,11 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com). Versions follow [Semantic Versioning](https://semver.org).
 
-## [Unreleased]
+## [0.3.0] - 2026-12-30
 
 ### Added
+- Fiction module: structure is chosen with the user before any prose, and drafts are checked for structure before sentences. Based on the StoryScope study, notes in `docs/research/storyscope.md`
+- Test scenario `short-story`
 - Documentation site in English and Indonesian (`docs/index.html`)
 - Install and update with `npx skills`
+
+### Changed
+- Fiction moved out of the content module, and the narrative style no longer asks for detail through the senses
 
 ### Fixed
 - README named version 0.1.0 and a `.skill` file that was never released

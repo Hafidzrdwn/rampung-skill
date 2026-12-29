@@ -17,7 +17,7 @@ The agent surveys the folder, asks only what it could not find out, suggests a p
 | Software and data | Web, mobile, PWA, API, data analysis, machine learning, data warehouse, game, ERP, UI/UX |
 | Academic | Thesis, papers, coursework, project reports, sources, defense slides |
 | Learning and teaching | Study plans, quizzes, question sets, modules, books |
-| Content | Captions, copy, blogs, stories, scripts, video briefs |
+| Content and fiction | Captions, copy, blogs, short stories, novels, scripts, video briefs |
 | Diagrams | Flowchart, swimlane, BPMN, use case, sequence, ERD, DFD, architecture, star schema, Gantt, fishbone |
 | Presentations | Pitches, seminars, demos, talks, business reviews |
 | Competitions | Business case, business plan, web, UI/UX, data |
@@ -79,7 +79,7 @@ Only what you approve. For work that spans several sessions, usually `AGENTS.md`
 
 ## How proven is it?
 
-Version 0.2.0 is an early release. Web, data, data warehouse, audit, and academic report workflows are distilled from finished projects. Other fields, marked *Docs* in [fields.md](skills/rampung/references/fields.md), rest on common practice and official documentation. Reports from real use are the most helpful contribution.
+Version 0.3.0 is an early release. Web, data, data warehouse, audit, and academic report workflows are distilled from finished projects. Other fields, marked *Docs* in [fields.md](skills/rampung/references/fields.md), rest on common practice and official documentation. Reports from real use are the most helpful contribution.
 
 Rampung follows the rules of your school, employer, or competition about AI. It helps you disclose when that is required, and it will not answer a timed exam for you.
 

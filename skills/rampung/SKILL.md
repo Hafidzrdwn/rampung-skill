@@ -1,10 +1,10 @@
 ---
 name: rampung
-description: "Runs a whole project or task as an AI crew the user directs: reads the folder, asks only what is missing, plans, builds, checks, and hands over. Use when the user says start this project, read this folder, continue, baca direktori ini, pahami proyek ini, kerjakan tugas ini, or lanjut, or brings an empty, half-done, legacy, or finished folder to build, continue, fix, or improve. Also use when the folder has contexts/00_index.md. Covers software (web, mobile, data, ML, warehouse, game, ERP, UI/UX), academic work (thesis, papers, reports, study, quizzes), office and event documents, job applications, slides, pitches, content, scripts, competitions, and diagrams (flowchart, ERD, UML, BPMN, architecture). Skip for a plain question that needs no file or deliverable."
+description: "Runs a whole project or task as an AI crew the user directs: reads the folder, asks only what is missing, plans, builds, checks, and hands over. Use when the user says start this project, read this folder, continue, baca direktori ini, pahami proyek ini, kerjakan tugas ini, or lanjut, or brings an empty, half-done, legacy, or finished folder to build, continue, fix, or improve. Also use when the folder has contexts/00_index.md. Covers software (web, mobile, data, ML, warehouse, game, ERP, UI/UX), academic work (thesis, papers, reports, study, quizzes), office and event documents, job applications, slides, pitches, content, fiction, scripts, competitions, and diagrams (flowchart, ERD, UML, BPMN, architecture). Skip for a plain question that needs no file or deliverable."
 license: MIT
 metadata:
   author: Hafidz Ridwan Cahya
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # Rampung
@@ -90,13 +90,14 @@ Call a role only when it has a named output. Specialists (security, DevOps, data
 | Thesis, paper, report, book, module, any formatted document | `references/documents.md` |
 | Studying, exam prep, making questions or lesson material | `references/learning.md` |
 | Any diagram: flow, process, ERD, UML, architecture, schedule, framework | `references/diagrams.md` |
-| Captions, copy, blog, fiction, scripts, video | `references/content.md` |
+| Captions, copy, blog, poetry, speeches, video | `references/content.md` |
+| Fiction of any length: short story, novel, play, screenplay | `references/fiction.md`, before any prose |
 | Slides, defense, pitch, talk | `references/presentation.md` |
 | Any competition | `references/competition.md` |
 | Letters, SOPs, minutes, proposals, event reports, CV and applications | `references/office.md` |
 | Splitting agents, asking by popup, or unsure what this platform supports | `references/platforms.md` |
 
-A job often needs two or three: a paper is `sources` plus `writing` plus `documents`. If a specialist skill is installed for the output (docx, pptx, pdf, spreadsheet, video, charts), load it for the production step and keep these modules for the brief and the quality bar.
+A job often needs two or three: a paper is `sources` plus `writing` plus `documents`, a short story is `fiction` plus `writing`. If a specialist skill is installed for the output (docx, pptx, pdf, spreadsheet, video, charts), load it for the production step and keep these modules for the brief and the quality bar.
 
 Helper scripts, Python standard library only unless noted. Run them by their path inside this skill's folder:
 

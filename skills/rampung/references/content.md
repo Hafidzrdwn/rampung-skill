@@ -1,4 +1,4 @@
-# Content: captions, copy, stories, scripts, video
+# Content: captions, copy, speeches, video
 
 Voice and style come from `writing.md`. This module covers what each form needs.
 
@@ -22,10 +22,9 @@ For anything larger than one piece, fill `docs/BRIEF.md`. For one piece, ask onl
 | Ad and landing copy | Reader's situation, promise, proof, objection answered, one action |
 | Blog or article | A question worth asking, answer early, evidence, examples, honest limits. For search: match what the reader wants to do, clear title and headings |
 | Newsletter | A subject line that is true, one reason to read today |
-| Story and narration | Someone wants something, something resists, something changes |
+| Story in a post, ad, or video | Someone wants something, something resists, something changes. Stop before explaining it. For fiction, use `fiction.md` |
 | Poetry | One image followed closely. Original lines, never a copy of a known poem or lyric |
 | Speech and MC script | Written for the ear, names and titles with pronunciation checked, timings, fallback lines |
-| Dialogue and drama | Each person wants something different, action between lines |
 | Series or content plan | Three to five recurring pillars, a rhythm the user can keep, one finished example per pillar before the rest |
 
 Offer two or three clearly different angles before polishing one. For short copy, deliver a few options and say which you would pick and why.

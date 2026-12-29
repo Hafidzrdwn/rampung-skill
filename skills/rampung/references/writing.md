@@ -16,7 +16,7 @@ No sample? Offer a style from the bank and adjust after the first paragraph, bef
 | Popular explainer | A concrete scene or question, everyday comparison, one idea at a time |
 | Casual social | Spoken rhythm, first person, one point, light slang the audience really uses |
 | Persuasive | The reader's problem, proof, offer, one action |
-| Narrative | Scene, detail through the senses, tension, change |
+| Narrative | Scene, few well-chosen details, tension, change. For fiction, settle the structure in `fiction.md` first |
 | Reflective or poetic | Image over statement, silence allowed, no explained moral |
 | Spoken script | Short breath-length sentences, repetition on purpose, cues for pause |
 
