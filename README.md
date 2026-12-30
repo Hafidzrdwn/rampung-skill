@@ -14,8 +14,8 @@ The agent surveys the folder, asks only what it could not find out, suggests a p
 
 | Area | Examples |
 |---|---|
-| Software and data | Web, mobile, PWA, API, data analysis, machine learning, data warehouse, game, ERP, UI/UX |
-| Academic | Thesis, papers, coursework, project reports, sources, defense slides |
+| Software and data | Web, mobile, PWA, API, going live and monitoring, data analysis, machine learning, data warehouse, game, ERP, UI/UX |
+| Academic | Thesis, papers, coursework, finding and checking sources, method and statistics, revisions, defense slides |
 | Learning and teaching | Study plans, quizzes, question sets, modules, books |
 | Content and fiction | Captions, copy, blogs, short stories, novels, scripts, video briefs |
 | Diagrams | Flowchart, swimlane, BPMN, use case, sequence, ERD, DFD, architecture, star schema, Gantt, fishbone |
@@ -85,7 +85,7 @@ Rampung follows the rules of your school, employer, or competition about AI. It 
 
 ## Requirements
 
-An agent that can open a folder. The helper scripts need Python 3.9 or newer and are optional. Reading PDF, Word, or PowerPoint in parts uses `pymupdf`, `python-docx`, and `python-pptx`, installed only with your permission. Diagrams are Mermaid text by default, or any tool you prefer. Turning them into images needs a renderer, which Rampung asks about first.
+An agent that can open a folder. The helper scripts need Python 3.9 or newer and are optional. The one that finds and checks papers sends your search words, DOIs, and reference entries to public services such as Crossref and OpenAlex, with no account needed. Reading PDF, Word, or PowerPoint in parts uses `pymupdf`, `python-docx`, and `python-pptx`, installed only with your permission. Diagrams are Mermaid text by default, or any tool you prefer. Turning them into images needs a renderer, which Rampung asks about first.
 
 ## Contributing and testing
 

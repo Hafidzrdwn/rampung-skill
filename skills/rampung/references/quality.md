@@ -10,7 +10,7 @@ Recommend one with a reason. The user can add or drop items. Record the choice i
 | Functional | Build and lint pass, main flow tried by hand | Unit tests on core logic, end-to-end test of main flows | Plus integration and contract tests, regression set |
 | Black box | Valid and empty input | Boundaries, invalid input, wrong order of steps | Plus decision tables, exploratory sessions |
 | White box | Read through the risky function | Branches of core logic covered | Coverage target agreed, critical paths reviewed line by line |
-| Security | No secrets exposed, input validated | Access checks per role, dependency audit, safe error messages, rate limit on public forms | Plus walk through the current OWASP Top 10, security headers, logging, backup and restore tried |
+| Security | No secrets exposed, input validated | Access checks per role, dependency audit, safe error messages, rate limit on public forms | Plus a threat model (`operations.md`), walk through the current OWASP Top 10, security headers, logging, backup and restore tried |
 | Performance | No obvious waiting | Lighthouse on a production build, large images and queries fixed | Plus load test, budgets, real-user measurement |
 | SEO, if public | Title, description, language, readable addresses | Sitemap, robots, canonical, social preview, headings, alt text | Plus structured data, multilingual tags, Search Console, internal links |
 | Accessibility | Contrast, labels on inputs | Keyboard use, focus visible, reduced motion, automated check | Plus screen reader pass on main flows |

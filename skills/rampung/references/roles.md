@@ -30,7 +30,9 @@ For a field nobody on the project has shipped before, the specialist reads curre
 | App from zero | Analyst, Engineer, Designer, Engineer, Tester, Reviewer |
 | Fix or improve existing code | Engineer (reproduce, find cause), Tester, Reviewer |
 | Data or ML study | Analyst, Researcher, data scientist, Tester (leakage, reproducibility), Writer |
-| Thesis or paper | academic supervisor, Researcher, Writer, Reviewer as examiner |
+| Thesis or paper | academic supervisor, Researcher, statistician if there are numbers, Writer, Reviewer as examiner |
+| Feedback came back | Analyst (sort the notes), Writer or Engineer, Reviewer as the person who wrote them |
+| Taking software live | Engineer, DevOps engineer, security engineer, Tester |
 | Pitch or competition | Analyst (rubric), strategist, Designer, Writer, Reviewer as judge |
 | Content or video | Writer, Designer or video director, Reviewer as audience |
 

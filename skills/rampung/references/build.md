@@ -101,7 +101,7 @@ Ask what they have, what they can pay, and who will maintain it. Then suggest.
 
 Check current limits and prices on the provider's own page before recommending. Before release: environment values set, database migrated with a backup, a way to roll back, errors visible somewhere, domain and HTTPS, and a smoke test on the live address from a clean browser.
 
-Deploying is a public action, so it needs a yes.
+Deploying is a public action, so it needs a yes. If other people will depend on it, continue with `operations.md`: pipeline, threat model, monitoring, rollback, backup.
 
 ## 9. Documentation and showcase
 

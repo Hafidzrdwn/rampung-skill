@@ -28,6 +28,9 @@ Create when the reason in the middle column is true for this project. Templates 
 | `docs/TEST_PLAN.md` | Testing goes past the Basic tier | `docs/TEST_PLAN.md` |
 | `docs/BRIEF.md` | Writing, slides, video, or campaign work needs one agreed brief | `docs/BRIEF.md` |
 | `docs/OUTLINE.md` | A long document, where structure is approved before prose | `docs/OUTLINE.md` |
+| `docs/LITERATURE.md` | Sources must be compared to find a gap | Matrix in `research.md` |
+| `docs/REVISIONS.md` | More than about ten notes came back, or a second round is likely | Table in `revision.md` |
+| `docs/RUNBOOK.md` | Someone else will run the live system | Section 8 of `operations.md` |
 | `CHANGELOG.md` | Something has versions that other people receive | Keep a Changelog style |
 | `README.md` | Someone other than the user will open the folder | Write for that reader |
 | `.gitignore`, `.env.example` | The project uses git, or needs secrets | Write for the stack |

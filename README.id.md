@@ -14,8 +14,8 @@ Agent membaca isi folder, menanyakan hanya yang belum jelas, mengusulkan rencana
 
 | Bidang | Contoh |
 |---|---|
-| Software dan data | Web, mobile, PWA, API, analisis data, machine learning, data warehouse, game, ERP, UI/UX |
-| Akademik | Skripsi, makalah, paper, laporan proyek, pencarian rujukan, slide sidang |
+| Software dan data | Web, mobile, PWA, API, rilis dan pemantauan, analisis data, machine learning, data warehouse, game, ERP, UI/UX |
+| Akademik | Skripsi, makalah, paper, laporan proyek, mencari dan memeriksa rujukan, metode dan statistik, revisi, slide sidang |
 | Belajar dan mengajar | Rencana belajar, kuis, bank soal, modul, buku |
 | Konten dan fiksi | Caption, copywriting, blog, cerpen, novel, naskah, brief video |
 | Diagram | Flowchart, swimlane, BPMN, use case, sequence, ERD, DFD, arsitektur, star schema, Gantt, fishbone |
@@ -85,7 +85,7 @@ Rampung mengikuti aturan kampus, kantor, atau panitia soal AI. Ia membantu menul
 
 ## Kebutuhan
 
-Agent yang bisa membuka folder. Skrip bantunya memakai Python 3.9 ke atas dan sifatnya opsional. Membaca PDF, Word, atau PowerPoint per bagian memakai `pymupdf`, `python-docx`, dan `python-pptx`, dan hanya dipasang dengan izinmu. Diagram memakai teks Mermaid secara bawaan, atau alat lain pilihanmu. Mengubahnya jadi gambar butuh perender, dan Rampung menanyakannya dulu.
+Agent yang bisa membuka folder. Skrip bantunya memakai Python 3.9 ke atas dan sifatnya opsional. Skrip pencari dan pemeriksa paper mengirim kata kunci, DOI, dan entri daftar pustaka ke layanan publik seperti Crossref dan OpenAlex, tanpa perlu akun. Membaca PDF, Word, atau PowerPoint per bagian memakai `pymupdf`, `python-docx`, dan `python-pptx`, dan hanya dipasang dengan izinmu. Diagram memakai teks Mermaid secara bawaan, atau alat lain pilihanmu. Mengubahnya jadi gambar butuh perender, dan Rampung menanyakannya dulu.
 
 ## Kontribusi dan pengujian
 

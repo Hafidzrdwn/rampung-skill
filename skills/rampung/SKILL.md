@@ -1,6 +1,6 @@
 ---
 name: rampung
-description: "Runs a whole project or task as an AI crew the user directs: reads the folder, asks only what is missing, plans, builds, checks, and hands over. Use when the user says start this project, read this folder, continue, baca direktori ini, pahami proyek ini, kerjakan tugas ini, or lanjut, or brings an empty, half-done, legacy, or finished folder to build, continue, fix, or improve. Also use when the folder has contexts/00_index.md. Covers software (web, mobile, data, ML, warehouse, game, ERP, UI/UX), academic work (thesis, papers, reports, study, quizzes), office and event documents, job applications, slides, pitches, content, fiction, scripts, competitions, and diagrams (flowchart, ERD, UML, BPMN, architecture). Skip for a plain question that needs no file or deliverable."
+description: "Runs any project or deliverable as an AI crew the user directs: reads the folder, asks only what is missing, plans, builds, checks, hands over. Use whenever the user wants something made, continued, fixed, revised, or checked, also as a one-off and without naming this skill: software (web, mobile, API, data, ML, warehouse, game, ERP, UI/UX, going live), academic work (skripsi, thesis, paper, makalah, laporan; finding, checking, and citing sources; method and statistics; supervisor or reviewer notes), study help and quizzes, letters and event documents, CV and applications, slides, pitches, captions, copy, poems, short stories (cerpen), scripts, competitions, diagrams. Also when they say start this project, read this folder, continue, baca direktori ini, kerjakan tugas ini, lanjut, buatin, cariin jurnal, or bantu revisi, or the folder has contexts/00_index.md. Skip for a plain question or chat that needs no file or deliverable."
 license: MIT
 metadata:
   author: Hafidz Ridwan Cahya
@@ -21,7 +21,7 @@ Look first for a project memory: `contexts/00_index.md` in any letter case, or a
 
 | What you find | Lane |
 |---|---|
-| A project memory exists | **Resume.** Follow "Resume" in `references/memory.md` |
+| A project memory exists | **Resume.** Follow "Resume" in `references/memory.md`. Your reply opens with the position: what is finished, what comes next, and where the files disagree with the notes |
 | One deliverable, one sitting, nothing later depends on it: a caption, an email, a quiz, a small fix | **Quick.** See below |
 | Anything else | **Full.** Follow `references/onboarding.md` |
 
@@ -48,7 +48,7 @@ Run this for every task, large or small. Quick lane skips step 6.
 
 1. **Read.** Done when you can state the goal, the current state, and the constraints without opening another file.
 2. **Ask.** Validate your reading and fill the gaps. Done when no open question could change the result of this task.
-3. **Plan.** Three to six lines: what, by which role, touching which files, checked how. Wait for a yes when it touches scope, structure, or rule 5.
+3. **Plan.** Three to six lines: what, by which role, touching which files, checked how. If existing files will change, the first line is the restore point: a commit, or a copy when there is no git. Wait for a yes when it touches scope, structure, or rule 5.
 4. **Do.** One logical change at a time, inside what was asked. Better ideas go in the report as proposals.
 5. **Check.** Compare against the acceptance criteria, and look at the rendered result for anything visual. Done when each criterion is passed, failed, or marked not tested.
 6. **Record.** Update `contexts/` as in `references/memory.md`. Done when a new model could continue from the files alone.
@@ -84,8 +84,11 @@ Call a role only when it has a named output. Specialists (security, DevOps, data
 | Existing work will change, or anything under rule 5 comes up | `references/safety.md` |
 | The project uses git, or could | `references/git.md` |
 | Building or changing software, data, or a digital product | `references/build.md`, then the matching section of `references/fields.md` |
+| Software goes live or already is: CI/CD, threat model, monitoring, incident, backup | `references/operations.md` |
 | Testing, security, performance, SEO, or deciding whether something is finished | `references/quality.md` |
-| Any claim needs a source | `references/sources.md` |
+| Any claim needs a source, or a reference list needs checking | `references/sources.md` |
+| A study: question, literature review, method, sample, questionnaire, statistics, interviews | `references/research.md` |
+| Notes came back from a supervisor, examiner, reviewer, client, or editor | `references/revision.md` |
 | Writing prose of any kind | `references/writing.md` |
 | Thesis, paper, report, book, module, any formatted document | `references/documents.md` |
 | Studying, exam prep, making questions or lesson material | `references/learning.md` |
@@ -97,12 +100,14 @@ Call a role only when it has a named output. Specialists (security, DevOps, data
 | Letters, SOPs, minutes, proposals, event reports, CV and applications | `references/office.md` |
 | Splitting agents, asking by popup, or unsure what this platform supports | `references/platforms.md` |
 
-A job often needs two or three: a paper is `sources` plus `writing` plus `documents`, a short story is `fiction` plus `writing`. If a specialist skill is installed for the output (docx, pptx, pdf, spreadsheet, video, charts), load it for the production step and keep these modules for the brief and the quality bar.
+A job often needs two or three: a paper is `research` plus `sources` plus `writing` plus `documents`, a short story is `fiction` plus `writing`. If a specialist skill is installed for the output (docx, pptx, pdf, spreadsheet, video, charts), load it for the production step and keep these modules for the brief and the quality bar.
 
 Helper scripts, Python standard library only unless noted. Run them by their path inside this skill's folder:
 
 - `scripts/scan.py <folder>`: compact survey of a folder, so you never list or open everything by hand
 - `scripts/readref.py`: read PDF, DOCX, or PPTX by outline, page range, or keyword (needs `pymupdf`, `python-docx`, `python-pptx`)
+- `scripts/papers.py`: search papers, check DOIs and `.bib` lists (existence, match, retraction), get legal free PDFs, export `.bib` or `.ris` (needs a connection)
+- `scripts/citecheck.py <file>`: match citations and reference list both ways
 - `scripts/diagram.py <file>`: render a diagram source with the renderer installed here, `--tools` lists them
 - `scripts/textcheck.py <file>`: find stock phrases, leftover markup, and unwanted punctuation in a draft
 

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: reference-check
+expected_outcome: |
+  Matches citations and list both ways, finds the planted faults, uses the helper scripts
+  when the platform can run them, and says plainly which references nobody has verified yet.
+context:
+  scaffold_script: place-files.sh

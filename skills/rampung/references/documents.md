@@ -1,6 +1,6 @@
 # Formatted documents
 
-Thesis, proposal, paper, essay, project or internship report, book, module, manual. Prose rules are in `writing.md`, sources in `sources.md`.
+Thesis, proposal, paper, essay, project or internship report, book, module, manual. Prose rules are in `writing.md`, sources in `sources.md`, method and analysis in `research.md`, feedback rounds in `revision.md`.
 
 ## Contents
 
@@ -52,7 +52,7 @@ The guide always wins. Use these when there is none.
 | Book or e-book | Promise to the reader, chapter plan where each chapter changes what they can do, examples, summary |
 | Module | See `learning.md` |
 
-One thread must run through a study: problem, question, method, result, and conclusion answer each other one to one. Put them in a table and look for a break before writing.
+One thread must run through a study: problem, question, method, result, and conclusion answer each other one to one. The table for it is in `research.md`, section 1.
 
 ## 4. Layout
 
@@ -95,7 +95,7 @@ Convert to PDF or images and look at every page.
 
 - Each requirement in the guide has a place in the document
 - Every number traces to its source, and text, tables, and figures agree
-- Citations and bibliography match both ways, links open
+- Citations and bibliography match both ways (`scripts/citecheck.py`), links open
 - No blank pages, orphan headings, repeated table headers, broken references, or captions stuck at 1
 - No placeholder left, or all of them listed for the user
 - Language edited by the two passes in `writing.md`
